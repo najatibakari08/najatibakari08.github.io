@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Najati Bakari | Chemical Engineering</title>
+<style>
+:root{--bg:#f3f6fa;--card:#ffffff;--ink:#10243b;--muted:#586a80;--accent:#b9811a;--blue:#1f4f8a;--line:#d8e0ea;--soft:#e8eef6;--hero:#10243b;--herosoft:#18385a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1727;--card:#12263d;--ink:#e6edf6;--muted:#9fb1c6;--accent:#e3b04b;--blue:#7fb0e8;--line:#23405f;--soft:#183250;--hero:#08121f;--herosoft:#12263d}}
+:root[data-theme="dark"]{--bg:#0a1727;--card:#12263d;--ink:#e6edf6;--muted:#9fb1c6;--accent:#e3b04b;--blue:#7fb0e8;--line:#23405f;--soft:#183250;--hero:#08121f;--herosoft:#12263d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);height:100%}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#10243b;z-index:20}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#10243b;color:#fff}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px}
+.logo{font-family:Cambria,Georgia,serif;font-weight:700;font-size:20px;color:#e3b04b;margin-right:10px;text-decoration:none}
+nav a:not(.logo){color:#c9d6e6;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px}
+nav a:not(.logo):hover{background:#18385a;color:#fff}
+.hero{background:linear-gradient(160deg,var(--hero),var(--herosoft));color:#fff;padding:44px 0 36px}
+.hero .grid{display:grid;gap:28px;grid-template-columns:1.4fr 1fr;align-items:center}
+@media (max-width:720px){.hero .grid{grid-template-columns:1fr}}
+.eyebrow{color:#e3b04b;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,8vw,54px);margin:8px 0 4px;color:#fff}
+.role{font-size:18px;color:#c9d6e6;margin:0 0 12px}
+.hero p{color:#d5e0ee;max-width:560px;margin:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid #e3b04b;color:#e3b04b}
+.btn.fill{background:#e3b04b;color:#10243b}
+.pcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;text-align:center}
+.avatar{width:140px;height:140px;border-radius:50%;margin:0 auto 12px;border:3px solid #e3b04b;overflow:hidden;background:#18385a}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard h3{color:#fff;font-size:18px}
+.pcard p{margin:4px 0;font-size:14px;color:#c9d6e6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:26px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:Cambria,Georgia,serif;font-size:22px;color:#e3b04b}
+.stat span{font-size:13px;color:#c9d6e6}
+section{padding:40px 0 4px}
+.label{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+section h2{font-size:30px;color:var(--ink);margin:2px 0 4px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:640px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:19px;margin:6px 0 2px;color:var(--ink)}
+.sub{color:var(--accent);font-weight:700;font-size:13px;margin:0 0 8px}
+.card p{margin:6px 0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--blue);border:1px solid var(--line)}
+.status{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.status.now{background:var(--accent);color:#10243b;border-color:var(--accent)}
+.pillar .ic{width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.todo{color:var(--accent);font-weight:600;font-size:14px}
+.edu{border-left:3px solid var(--accent)}
+.skillgrid h3{font-size:17px;margin-bottom:6px}
+.bar{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin:3px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--accent))}
+.sk{font-size:14px;font-weight:600}.sk span{float:right;color:var(--muted);font-weight:400;font-size:13px}
+.contact{text-align:center;padding:30px 20px}
+.contact .btns{justify-content:center}
+.contact .btn{color:var(--accent);border-color:var(--accent)}
+.contact .btn.dash{border-style:dashed}
+.note{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;color:var(--muted);font-size:14px;margin-top:14px}
+footer{padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#home">NB.</a>
+<a href="#about">About</a><a href="#education">Education</a><a href="#internships">Internships</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#leadership">Leadership</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="home"><div class="wrap">
+<div class="grid">
+<div>
+<div class="eyebrow">Academic &amp; Technical Portfolio · Version 1</div>
+<h1>Najati Bakari</h1>
+<p class="role">B.Tech Chemical Engineering Student</p>
+<p>I want to become a process engineer in edible-oil refining and food processing, then complete an M.Sc. in Chemical Engineering in Germany. I am building my foundation now through coursework, tools, projects and planned industrial training in Tanzania.</p>
+<div class="btns"><a class="btn fill" href="#internships">Explore my plan ↗</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="pcard">
+<div class="avatar"><img alt="Portrait of Najati Bakari" src="data:image/jpeg;base64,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"></div>
+<h3>Chemical Engineering</h3>
+<p>Undergraduate · Lovely Professional University</p>
+<p>Pathway: Higher Studies</p>
+<p>Target: M.Sc., Germany</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b>3</b><span>Planned industrial internships</span></div>
+<div class="stat"><b>B.Tech</b><span>Chemical Engineering, 2026-2030</span></div>
+<div class="stat"><b>M.Sc.</b><span>Germany, target Oct 2031</span></div>
+<div class="stat"><b>Edible oil</b><span>Refining and food processing focus</span></div>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="about">
+<div class="label">Profile</div>
+<h2>Purpose behind every stage.</h2>
+<p class="lead">A student profile built around clear goals, honest gaps and a step-by-step plan.</p>
+<div class="card">
+<p>I am studying a Bachelor of Technology in Chemical Engineering at Lovely Professional University. My foundation is chemistry, mathematics and core engineering subjects, supported by laboratory work, projects and technical communication.</p>
+<p>I am especially interested in how engineering knowledge becomes real production, particularly edible-oil refining and food processing. My plan is to gain industrial experience through internships in Tanzania, then take my knowledge to an advanced level in Germany.</p>
+</div>
+<div class="cards" style="margin-top:14px">
+<div class="card pillar"><div class="ic">⚗</div><h3>Process Engineering</h3><p>Thermodynamics, heat and mass transfer, fluid mechanics and process calculations.</p></div>
+<div class="card pillar"><div class="ic">⌁</div><h3>Industrial Systems</h3><p>Production, quality and safety practice in real manufacturing.</p></div>
+<div class="card pillar"><div class="ic">◎</div><h3>Simulation</h3><p>Aspen Plus and HYSYS to test and improve processes before the plant does.</p></div>
+</div>
+<div class="note">Honest status: I am in Year 1. Items marked <span class="status">Planned</span> are goals I will work toward. I will update each one with evidence as it becomes real.</div>
+</section>
+
+<section id="education">
+<div class="label">Education</div>
+<h2>Academic foundation</h2>
+<p class="lead">Developing a strong base in chemical engineering principles and their industrial applications.</p>
+<div class="cards">
+<div class="card edu"><span class="status now">In progress · 2026 - 2030</span><h3>Bachelor of Technology in Chemical Engineering</h3><div class="sub">Lovely Professional University · Punjab, India</div>
+<p>CGPA target: 8.5 / 10 or above.</p>
+<div class="tags"><span class="tag">Thermodynamics</span><span class="tag">Fluid Mechanics</span><span class="tag">Heat Transfer</span><span class="tag">Mass Transfer</span><span class="tag">Reaction Engineering</span><span class="tag">Process Control</span></div></div>
+<div class="card edu"><span class="status">Target · 2031 - 2033</span><h3>M.Sc. in Chemical Engineering</h3><div class="sub">Germany · winter semester 2031/32 intake</div>
+<p>I will choose programmes whose modules match my Chemical Engineering background, and prepare German language, funding and application documents early.</p></div>
+</div>
+</section>
+
+<section id="internships">
+<div class="label">Industrial Exposure</div>
+<h2>Learning beyond the classroom</h2>
+<p class="lead">Three internships in Tanzania with growing responsibility: observe, contribute, then own a project.</p>
+<div class="cards">
+<div class="card"><span class="status">Planned · Summer 2028</span><h3>Mount Meru Millers</h3><div class="sub">Tanzania · after Year 2</div>
+<p>See edible-oil and milling operations first-hand, learn utilities, unit operations and safety, and write a training report.</p>
+<div class="tags"><span class="tag">Unit Operations</span><span class="tag">Utilities</span><span class="tag">Plant Safety</span></div></div>
+<div class="card"><span class="status">Planned · Summer 2029</span><h3>Mainland Group Agro Process</h3><div class="sub">Tanzania · after Year 3</div>
+<p>Go deeper into agro-processing, learn production, quality and safety practice, and take on a small troubleshooting task.</p>
+<div class="tags"><span class="tag">Agro-processing</span><span class="tag">Quality Control</span><span class="tag">Troubleshooting</span></div></div>
+<div class="card"><span class="status">Planned · Jul 2030 - Jun 2031</span><h3>MeTL Group</h3><div class="sub">Tanzania · before the M.Sc.</div>
+<p>One full year in manufacturing, owning an improvement project with measurable results, while applying to German universities and scholarships.</p>
+<div class="tags"><span class="tag">Edible Oil</span><span class="tag">Production</span><span class="tag">Improvement Project</span></div></div>
+</div>
+<p class="todo" style="margin-top:12px">Dates, supervisors and responsibilities will be added when confirmed.</p>
+</section>
+
+<section id="projects">
+<div class="label">Selected Work</div>
+<h2>Projects &amp; research</h2>
+<p class="lead">Each project will end in a short report I can attach to applications.</p>
+<div class="cards">
+<div class="card"><span class="status">Planned · Year 2</span><h3>Edible-Oil Refining Simulation</h3><div class="sub">Aspen Plus / HYSYS</div>
+<p>Build the refining flowsheet and study how operating conditions change yield and energy use, then write the trade-off down clearly.</p>
+<div class="tags"><span class="tag">Aspen Plus</span><span class="tag">HYSYS</span><span class="tag">Energy Use</span></div></div>
+<div class="card"><span class="status">Planned · Year 3</span><h3>Heat Recovery for a Refining Feed Line</h3><div class="sub">Mass and energy balances</div>
+<p>Propose an exchanger arrangement that lowers utility load without reducing throughput.</p>
+<div class="tags"><span class="tag">Mass Balance</span><span class="tag">Energy Balance</span><span class="tag">Heat Exchangers</span></div></div>
+<div class="card"><span class="status">Planned · Year 4</span><h3>Final-Year Project</h3><div class="sub">Simulation or optimisation</div>
+<p>A project in edible-oil or food processing with a documented, measurable result, with a paper or poster if possible.</p>
+<div class="tags"><span class="tag">Research</span><span class="tag">Technical Writing</span></div></div>
+</div>
+<p class="todo" style="margin-top:12px">Evidence to add: flowsheet screenshots, report PDFs, poster images.</p>
+</section>
+
+<section id="skills">
+<div class="label">Capabilities</div>
+<h2>Technical toolkit</h2>
+<p class="lead">A developing mix of engineering fundamentals, software and analytical skills. Bars show where I start and the level I am working toward (1-4).</p>
+<div class="cards skillgrid">
+<div class="card"><h3>Chemical Engineering</h3>
+<div class="sk">Core subjects<span>now 1 · target 4</span></div><div class="bar"><i style="width:25%"></i></div>
+<div class="sk">Industrial knowledge<span>now 1 · target 3</span></div><div class="bar"><i style="width:25%"></i></div></div>
+<div class="card"><h3>Software &amp; Digital</h3>
+<div class="sk">Simulation (Aspen)<span>now 1 · target 3</span></div><div class="bar"><i style="width:25%"></i></div>
+<div class="sk">MATLAB, Python, Excel<span>now 1.5 · target 3.5</span></div><div class="bar"><i style="width:37%"></i></div></div>
+<div class="card"><h3>Professional</h3>
+<div class="sk">Research and writing<span>now 1 · target 3</span></div><div class="bar"><i style="width:25%"></i></div>
+<div class="tags"><span class="tag">Problem-solving</span><span class="tag">Teamwork</span><span class="tag">Time management</span></div></div>
+</div>
+</section>
+
+<section id="leadership">
+<div class="label">Leadership &amp; Competitions</div>
+<h2>People, teamwork &amp; initiative</h2>
+<p class="lead">No office held and no competitions entered yet. This is my plan.</p>
+<div class="cards">
+<div class="card"><span class="status now">Joining</span><h3>Chemical Engineering Society, LPU</h3><div class="sub">Student society</div><p>I will join and contribute through the degree, and seek guidance from LPU lecturers and alumni.</p></div>
+<div class="card"><span class="status">Planned · from Year 2</span><h3>Technical competitions</h3><div class="sub">One event each year</div><p>Paper or poster presentations, quizzes and design challenges in Chemical Engineering, chosen from what LPU and other universities offer.</p><p class="todo">To add: event, date, result</p></div>
+<div class="card"><span class="status">Planned</span><h3>Networking</h3><div class="sub">India, Tanzania and Germany</div><p>Connect with LPU alumni, chemical engineering students and professionals in Germany, and attend postgraduate events.</p></div>
+</div>
+</section>
+
+<section id="certifications">
+<div class="label">Professional Development</div>
+<h2>Certifications</h2>
+<p class="lead">Roadmap by semester. None completed yet.</p>
+<div class="cards">
+<div class="card"><span class="status now">Next · Sem 1-2</span><h3>MATLAB Onramp</h3><div class="sub">MathWorks</div><p>Programming base for modelling.</p></div>
+<div class="card"><span class="status now">Next · Sem 1-2</span><h3>Python for Engineering</h3><div class="sub">NPTEL or equivalent</div><p>Data analysis and small process models.</p></div>
+<div class="card"><span class="status">Planned · Sem 3-4</span><h3>Aspen Plus / HYSYS</h3><div class="sub">Process simulation course</div><p>Core simulation skill for my projects.</p></div>
+<div class="card"><span class="status">Planned · Sem 5-6</span><h3>HACCP / Food Safety</h3><div class="sub">Awareness certificate</div><p>Fits edible-oil and food processing.</p></div>
+<div class="card"><span class="status">Planned · Sem 5-6</span><h3>Lean Six Sigma Green Belt</h3><div class="sub">Process improvement</div><p>Supports my internship improvement project.</p></div>
+<div class="card"><span class="status">Planned · Sem 3-8</span><h3>German language</h3><div class="sub">Admissions preparation</div><p>Classes from Year 2 for study and life in Germany.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="label">Contact</div>
+<h2>Let’s connect.</h2>
+<div class="card contact">
+<p>Interested in chemical engineering, industrial learning, edible-oil and food processing, and opportunities to collaborate and grow.</p>
+<div class="btns"><a class="btn" href="mailto:najatibakari08@gmail.com">Email ↗</a><a class="btn" href="https://www.linkedin.com/in/najati-bakari-iddi-36a200446?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/najatibakari08" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="todo" style="margin-top:14px">GitHub is where my simulation files and MATLAB or Python scripts will live.</p>
+</div>
+<p class="note">“My goal is not only to study further, but to use every stage of the journey to become a more capable Chemical Engineer.”</p>
+</section>
+</main>
+
+<footer>© Najati Bakari · Academic &amp; Technical Portfolio · Version 1 · Targets and plans, updated as each item is completed</footer>
+</body>
+</html>
